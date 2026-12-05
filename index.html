@@ -3,69 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Hardware Info</title>
+  <title>Privacy Policy — Hardware Info — PC Specs</title>
   <style>
     :root {
-      --bg: #111318;
-      --card: #1E222B;
-      --border: #2A303E;
+      --bg: #0B0E14;
+      --bg2: #111622;
+      --card: #161B26;
+      --border: #232B3B;
       --accent: #60CDFF;
-      --text: #F3F5F9;
-      --muted: #9AA3B5;
+      --green: #34D399;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 40px 20px;
       font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, var(--bg), var(--bg2));
       color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
     }
     main {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 36px 40px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-    h1 { margin-top: 0; font-size: 28px; }
-    h2 { margin-top: 28px; font-size: 18px; color: var(--accent); }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: #1C2434;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: rgba(96, 205, 255, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin-top: 26px; font-size: 17px; color: var(--accent); }
     p, li { color: var(--muted); font-size: 15px; }
     strong { color: var(--text); }
-    .meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 6px; margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    .hidden { display: none; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Privacy Policy — Hardware Info</h1>
-    <div class="meta">Effective Date: December 1, 2026 &nbsp;•&nbsp; Publisher: Grouvya</div>
+    <div class="topbar">
+      <div>
+        <h1 id="page-title">Privacy Policy — Hardware Info — PC Specs</h1>
+        <div class="meta">Effective Date: December 5, 2026 &nbsp;•&nbsp; Publisher: Grouvya!</div>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+        <button id="btn-ka" class="lang-btn" onclick="setLang('ka')">ქართული</button>
+      </div>
+    </div>
 
-    <p><strong>Hardware Info does not collect, store, share, or transmit any personal data or hardware telemetry.</strong></p>
+    <section id="sec-en">
+      <div class="badge">Zero Telemetry • 100% Local</div>
+      <p><strong>Hardware Info — PC Specs does not collect, store, share, or transmit any personal data, usage analytics, or hardware telemetry.</strong></p>
 
-    <h2>Local Hardware Inspection Only</h2>
-    <p>Hardware Info reads system and hardware details (CPU, GPU, RAM, storage, motherboard/BIOS, network adapters, and Windows version) strictly locally on your PC using standard Windows APIs. All information stays on your device and is never sent to any external server.</p>
+      <h2>1. Strictly Local Hardware Inspection</h2>
+      <p>Hardware Info reads system and hardware details (CPU, GPU &amp; VRAM, RAM, storage drives, motherboard/BIOS/UEFI, network adapters, Windows version, and power/battery status) strictly locally on your Windows 11 PC using standard read-only Windows APIs. All information stays on your device and is never sent to any external server.</p>
 
-    <h2>Privacy Mode</h2>
-    <p>Hardware Info ships with <strong>Privacy Mode</strong> enabled by default, automatically redacting sensitive local identifiers (serial numbers, MAC/IP addresses, computer name, and username) in the interface and in copied text reports until you explicitly toggle it off.</p>
+      <h2>2. Privacy Mode (Enabled by Default)</h2>
+      <p>Hardware Info ships with <strong>Privacy Mode</strong> enabled by default, automatically redacting sensitive local identifiers (serial numbers, Processor ID, MAC addresses, IPv4/IPv6 addresses, default gateways, DNS servers, computer name, and Windows username) in both the user interface and copied text reports until you explicitly toggle it off.</p>
 
-    <h2>Clipboard &amp; External Links</h2>
-    <ul>
-      <li><strong>Copy Report:</strong> Copies a plain-text summary to your local clipboard only when you click the button.</li>
-      <li><strong>External Links:</strong> Clicking the optional developer link opens your default web browser. External websites are governed by their own privacy policies.</li>
-    </ul>
+      <h2>3. Language Support &amp; Least Privilege</h2>
+      <p>The app checks your local Windows display language on startup to choose between English and Georgian (ქართული). It runs with standard user privileges (no administrator elevation required) and makes no background network connections.</p>
 
-    <h2>Children's Privacy</h2>
-    <p>Because Hardware Info collects no personal information whatsoever, it does not collect data from children under 13 or any other age group.</p>
+      <h2>4. Clipboard &amp; Optional External Link</h2>
+      <ul>
+        <li><strong>Copy Report:</strong> Writes a plain-text hardware summary to your local clipboard only when you click the button (respecting Privacy Mode).</li>
+        <li><strong>Support Link:</strong> Clicking the optional developer support link (<code>https://www.revolut.me/grouvya</code>) opens your default web browser. External websites are governed by their own privacy policies.</li>
+      </ul>
 
-    <h2>Contact</h2>
-    <p>For questions about this policy, please use the support contact listed on the Microsoft Store product page.</p>
+      <h2>5. Children's Privacy</h2>
+      <p>Because Hardware Info collects no personal information whatsoever, it does not knowingly collect data from children under 13 or any other age group.</p>
 
-    <footer>Hardware Info — created with &lt;3 by Grouvya!</footer>
+      <h2>6. Changes &amp; Contact</h2>
+      <p>If this policy is updated in a future version, the revised version will be posted here with an updated effective date. For questions, contact <strong>Grouvya!</strong> via the support contact listed on the Microsoft Store product page.</p>
+    </section>
+
+    <section id="sec-ka" class="hidden">
+      <div class="badge">ნულოვანი ტელემეტრია • 100% ლოკალური</div>
+      <p><strong>Hardware Info — PC Specs არ აგროვებს, არ ინახავს, არ უზიარებს და არ გადასცემს არანაირ პერსონალურ მონაცემს ან აპარატურულ ტელემეტრიას.</strong></p>
+
+      <h2>1. მხოლოდ ლოკალური შემოწმება</h2>
+      <p>აპლიკაცია კითხულობს თქვენი Windows 11 კომპიუტერის მონაცემებს (CPU, GPU და VRAM, RAM, დისკები, დედაპლატა/BIOS/UEFI, ქსელის ადაპტერები, Windows-ის ვერსია და კვება) მხოლოდ ლოკალურად, სტანდარტული read-only Windows API-ების საშუალებით. ინფორმაცია რჩება მხოლოდ თქვენს მოწყობილობაზე და არასდროს იგზავნება გარე სერვერზე.</p>
+
+      <h2>2. კონფიდენციალურობის რეჟიმი (Privacy Mode)</h2>
+      <p><strong>Privacy Mode</strong> ჩართულია ნაგულისხმევად და ავტომატურად მალავს სენსიტიურ იდენტიფიკატორებს (სერიულ ნომრებს, Processor ID-ს, MAC/IP მისამართებს, Gateway/DNS-ს, კომპიუტერისა და მომხმარებლის სახელს) როგორც ინტერფეისში, ისე დაკოპირებულ რეპორტში, სანამ თავად არ გამორთავთ.</p>
+
+      <h2>3. ენის მხარდაჭერა და უსაფრთხოება</h2>
+      <p>აპლიკაცია გაშვებისას ამოწმებს Windows-ის ლოკალურ ენას (ინგლისური/ქართული), მუშაობს ჩვეულებრივი მომხმარებლის უფლებებით (ადმინისტრატორის მოთხოვნის გარეშე) და არ ახორციელებს ფონურ ქსელურ კავშირებს.</p>
+
+      <h2>4. ბუფერი და არასავალდებულო გარე ბმული</h2>
+      <ul>
+        <li><strong>კოპირება (Copy Report):</strong> წერს ტექსტურ რეპორტს თქვენს ლოკალურ ბუფერში მხოლოდ ღილაკზე დაჭერისას.</li>
+        <li><strong>მხარდაჭერის ბმული:</strong> გვერდით მენიუში არსებულ არასავალდებულო ბმულზე (<code>https://www.revolut.me/grouvya</code>) დაჭერა ხსნის თქვენს ბრაუზერს. გარე ვებსაიტები რეგულირდება საკუთარი კონფიდენციალურობის პოლიტიკით.</li>
+      </ul>
+
+      <h2>5. ბავშვთა კონფიდენციალურობა</h2>
+      <p>რადგან აპლიკაცია არ აგროვებს არანაირ პერსონალურ მონაცემს, იგი არ აგროვებს ინფორმაციას არც 13 წლამდე ბავშვებისა და არც სხვა ასაკობრივი ჯგუფების შესახებ.</p>
+
+      <h2>6. კონტაქტი</h2>
+      <p>კითხვების შემთხვევაში დაუკავშირდით <strong>Grouvya!</strong>-ს Microsoft Store-ის პროდუქტის გვერდზე მითითებული საკონტაქტო მონაცემებით.</p>
+    </section>
+
+    <footer>Hardware Info — PC Specs &nbsp;•&nbsp; created with &lt;3 by Grouvya!</footer>
   </main>
+
+  <script>
+    function setLang(lang) {
+      var isKa = (lang === 'ka');
+      document.getElementById('sec-en').className = isKa ? 'hidden' : '';
+      document.getElementById('sec-ka').className = isKa ? '' : 'hidden';
+      document.getElementById('btn-en').className = 'lang-btn' + (isKa ? '' : ' active');
+      document.getElementById('btn-ka').className = 'lang-btn' + (isKa ? ' active' : '');
+      document.getElementById('page-title').textContent = isKa
+        ? 'კონფიდენციალურობის პოლიტიკა — Hardware Info — PC Specs'
+        : 'Privacy Policy — Hardware Info — PC Specs';
+    }
+  </script>
 </body>
 </html>
